@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Real-Time Weather Dashboard</h1>
+            <p class="subtitle">Get live weather updates for any city</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    class="search-input" 
+                    placeholder="Enter city name..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+            <div id="searchSuggestions" class="search-suggestions"></div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingSpinner" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <!-- Error Message Section -->
+        <div id="errorMessage" class="error-message hidden"></div>
+
+        <!-- Weather Information Section -->
+        <div id="weatherContainer" class="weather-container hidden">
+            
+            <!-- Current Weather Card -->
+            <div class="current-weather-card">
+                <div class="location-info">
+                    <h2 id="cityName" class="city-name"></h2>
+                    <p id="countryName" class="country-name"></p>
+                    <p id="lastUpdated" class="last-updated"></p>
+                </div>
+
+                <div class="current-weather-main">
+                    <div class="temperature-section">
+                        <span id="temperature" class="temperature"></span>
+                        <span class="temperature-unit">°C</span>
+                    </div>
+                    <div class="weather-description">
+                        <img id="weatherIcon" class="weather-icon" src="" alt="Weather icon">
+                        <p id="weatherDescription" class="description"></p>
+                    </div>
+                </div>
+
+                <div class="feels-like">
+                    <p>Feels like <span id="feelsLike"></span>°C</p>
+                </div>
+            </div>
+
+            <!-- Weather Details Grid -->
+            <div class="weather-details-grid">
+                <div class="weather-detail-card">
+                    <div class="detail-icon">💧</div>
+                    <p class="detail-label">Humidity</p>
+                    <p id="humidity" class="detail-value"></p>
+                </div>
+
+                <div class="weather-detail-card">
+                    <div class="detail-icon">💨</div>
+                    <p class="detail-label">Wind Speed</p>
+                    <p id="windSpeed" class="detail-value"></p>
+                </div>
+
+                <div class="weather-detail-card">
+                    <div class="detail-icon">🌡️</div>
+                    <p class="detail-label">Pressure</p>
+                    <p id="pressure" class="detail-value"></p>
+                </div>
+
+                <div class="weather-detail-card">
+                    <div class="detail-icon">👁️</div>
+                    <p class="detail-label">Visibility</p>
+                    <p id="visibility" class="detail-value"></p>
+                </div>
+
+                <div class="weather-detail-card">
+                    <div class="detail-icon">🌥️</div>
+                    <p class="detail-label">Cloud Cover</p>
+                    <p id="cloudCover" class="detail-value"></p>
+                </div>
+
+                <div class="weather-detail-card">
+                    <div class="detail-icon">☀️</div>
+                    <p class="detail-label">UV Index</p>
+                    <p id="uvIndex" class="detail-value"></p>
+                </div>
+            </div>
+
+            <!-- Sun Times -->
+            <div class="sun-times-card">
+                <div class="sun-time">
+                    <span class="sun-label">🌅 Sunrise</span>
+                    <span id="sunrise" class="sun-value"></span>
+                </div>
+                <div class="sun-time">
+                    <span class="sun-label">🌇 Sunset</span>
+                    <span id="sunset" class="sun-value"></span>
+                </div>
+            </div>
+
+            <!-- Refresh Button -->
+            <button id="refreshBtn" class="refresh-btn">🔄 Refresh</button>
+        </div>
+
+        <!-- No Data State -->
+        <div id="noDataState" class="no-data-state">
+            <p>👋 Enter a city name above to get started!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
